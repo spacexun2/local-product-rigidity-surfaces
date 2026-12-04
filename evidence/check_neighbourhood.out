@@ -1,0 +1,65 @@
+Finite comparison of the moving-product curvature identities, NumPy 2.5.3 SymPy 1.14.0
+  spheroid axes (1,1,1.05) and (1,1,1.3); standard theta,phi identification
+  normalized background areas and unit-circle probabilities; J e_theta = e_phi
+  one BLAS/OpenMP thread, fixed batch 64; at most 15876 base points
+Hodge subtraction: raw=*round d(x,y,z); potentials sin(theta) q(cos(theta)) (sin phi,-cos phi,0).
+  Solve div_a d psi=div_a raw. Polynomial q regular at poles; off-grid equation residual below.
+  degree  7: max |Lq-rhs|=1.456e-08, max change in q,q',q''=--
+  degree 13: max |Lq-rhs|=1.656e-13, max change in q,q',q''=1.543e-07
+  degree 19: max |Lq-rhs|=1.110e-16, max change in q,q',q''=5.397e-12
+  raw L2 norms: [0.7954478  0.7954478  0.81911643]; projected L2 norms: [0.79519041 0.79519041 0.81911643]
+  squared L2 norm of removed exact x-form: 4.094100580542e-04
+  L2 pairing of projected x-form with its removed gradient: +1.269e-16
+
+Same v in both (10) runs. Moved w uses normalized (raw-d psi); fixed w uses normalized raw.
+  v12=d psi_x tensor eta_x + moving_y tensor d(z2+x2/5)
+      + (*_1 d P2(z1)) tensor (*_2 d(z2+3y2/10)); latter first slot is Pi_1-orthogonal.
+  v11=a1 (z1+x1/5)(y2+z2/5); v22=a2 (z1+3(x1^2-y1^2)/10)(x2+z2^2).
+  Fixed control prediction: ||d psi_x||_2^2/(16 ||raw_x||_2) * avg(|d curl eta_x|^2/K2).
+
+Grid 8 lat x 7 lon x 8 directions per factor
+  (10) moving, fixed, fixed prediction: +1.550409106654e-17 +7.070298818106e-05 +7.070298818395e-05
+  (12) terms Q, -b_N^2/K2, -b_S^2/K1, sum I:
+       coordinate    +2.201970910831e-01 -6.291677183293e-01 -5.270199788558e-02 -4.616726251318e-01
+       curl RHS / 4  +2.201970910831e-01 -6.291677183293e-01 -5.270199788557e-02 -4.616726251318e-01
+       4I - RHS = -1.210e-14
+  pointwise max disagreement K1,K2,Q(w),b_N(w),b_S(w),b_N(v),b_S(v) against formulas:
+       3.11e-15 2.44e-15 3.11e-15 1.95e-14 4.41e-15 3.77e-15 5.77e-15
+  (9) use u=-t b_N(w)/K2, s=-t b_S(w)/K1; Q evaluated on all of r=t w+t^2 v.
+       F is the derivative of lowered coordinate curvature, b uses (8), Q uses C_r.
+       t        RMS error     max error   RMS error/t^3   max error/t^3  max |numerator|
+       0.020    3.333771e-06  4.203806e-05  4.167213e-01    5.254758e+00    3.508160e-03
+       0.010    4.154382e-07  5.212892e-06  4.154382e-01    5.212892e+00    8.759685e-04
+       0.005    5.188529e-08  6.489902e-07  4.150823e-01    5.191922e+00    2.189165e-04
+       t        RMS |r|     RMS |∇r|     RMS rho      max rho      min eig(g/a)  max error/[t(|∇r|^2+rho^2)]
+       0.020    1.31594e-02  3.28452e-02  1.93107e-02  6.20677e-02  9.83791e-01  1.10836e+00
+       0.010    6.57355e-03  1.64132e-02  9.65535e-03  3.10338e-02  9.91950e-01  1.10831e+00
+       0.005    3.28601e-03  8.20543e-03  4.82767e-03  1.55169e-02  9.95978e-01  1.10785e+00
+       RMS error ratios on halving t: 8.02471 8.00686
+
+Grid 14 lat x 9 lon x 8 directions per factor
+  (10) moving, fixed, fixed prediction: -1.416027329572e-18 +7.068644136320e-05 +7.068644136320e-05
+  (12) terms Q, -b_N^2/K2, -b_S^2/K1, sum I:
+       coordinate    +2.202272903603e-01 -6.288820731364e-01 -5.270185914305e-02 -4.613566419192e-01
+       curl RHS / 4  +2.202272903603e-01 -6.288820731364e-01 -5.270185914305e-02 -4.613566419192e-01
+       4I - RHS = -1.138e-14
+  pointwise max disagreement K1,K2,Q(w),b_N(w),b_S(w),b_N(v),b_S(v) against formulas:
+       1.07e-14 6.66e-15 6.22e-15 6.39e-14 8.06e-15 8.22e-15 1.40e-14
+  (9) use u=-t b_N(w)/K2, s=-t b_S(w)/K1; Q evaluated on all of r=t w+t^2 v.
+       F is the derivative of lowered coordinate curvature, b uses (8), Q uses C_r.
+       t        RMS error     max error   RMS error/t^3   max error/t^3  max |numerator|
+       0.020    3.294092e-06  4.057340e-05  4.117615e-01    5.071674e+00    4.359140e-03
+       0.010    4.103199e-07  5.013158e-06  4.103199e-01    5.013158e+00    1.086566e-03
+       0.005    5.124003e-08  6.229928e-07  4.099202e-01    4.983942e+00    2.712825e-04
+       t        RMS |r|     RMS |∇r|     RMS rho      max rho      min eig(g/a)  max error/[t(|∇r|^2+rho^2)]
+       0.020    1.31594e-02  3.28471e-02  1.93134e-02  6.47179e-02  9.83346e-01  1.79391e+00
+       0.010    6.57354e-03  1.64142e-02  9.65671e-03  3.23589e-02  9.91698e-01  1.79542e+00
+       0.005    3.28600e-03  8.20592e-03  4.82835e-03  1.61795e-02  9.95848e-01  1.79528e+00
+       RMS error ratios on halving t: 8.02811 8.00780
+
+Absolute change under grid refinement (empirical quadrature indicator):
+  (10) moving, fixed, fixed prediction: 1.692e-17 1.655e-08 1.655e-08
+  (12) coordinate terms and sum: 3.020e-05 2.856e-04 1.387e-07 3.160e-04
+  (12) curl RHS / 4 terms and sum: 3.020e-05 2.856e-04 1.387e-07 3.160e-04
+  (9) RMS error / t^3, by t: 4.960e-03 5.118e-03 5.162e-03
+Scope: finite sampling at two symmetric moving backgrounds, without imposing curvature or the full §1 slice.

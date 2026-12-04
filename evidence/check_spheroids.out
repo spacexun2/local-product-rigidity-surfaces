@@ -1,0 +1,38 @@
+Spheroids: equatorial radius one. All reported averages use background Liouville probability.
+Per factor: Gauss-Legendre in cos(theta), 7 longitudes, 8 unit directions. Two mesh levels.
+Direct: coordinate metric Taylor series through second order; no finite-difference subtraction.
+Columns: polar, direction, level, direct, weighted formula, formula without Fh2, round-weight control
+1.30  single-z-P2                     7 -4.986431679949e-01 -4.986431679949e-01 -4.986431679949e-01 -5.144417122036e-01
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 1.33e-15 6.66e-16 6.66e-16 3.55e-15 2.66e-15 9.44e-16
+1.30  single-z-P2                    12 -4.975579676535e-01 -4.975579676535e-01 -4.975579676535e-01 -5.101649535399e-01
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 6.66e-16 1.78e-15 9.44e-16 2.66e-15 2.66e-15 9.99e-16
+1.30  single-x-P3+x/5                 7 -3.628120561584e+00 -3.628120561584e+00 -3.628120561584e+00 -3.871613177446e+00
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 1.33e-15 6.66e-16 8.33e-15 1.78e-14 1.07e-14 2.89e-15
+1.30  single-x-P3+x/5                12 -3.612496806502e+00 -3.612496806502e+00 -3.612496806502e+00 -3.811495165033e+00
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 6.66e-16 1.78e-15 1.60e-14 3.20e-14 2.49e-14 7.33e-15
+1.30  three-rotations-plus-h2         7 -1.846907409824e+01 -1.846907409824e+01 -1.846907212679e+01 -2.006986713453e+01
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 1.33e-15 6.66e-16 1.34e-14 4.26e-14 1.78e-14 7.33e-15
+1.30  three-rotations-plus-h2        12 -1.826990264088e+01 -1.826990264088e+01 -1.826990264079e+01 -1.936204554993e+01
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 6.66e-16 1.78e-15 2.70e-14 1.14e-13 3.91e-14 1.31e-14
+1.30  rotational-equality-control     7 -6.571501846861e-07 -6.571501846896e-07 -6.571501846896e-07 +2.013448341381e-02
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 1.33e-15 6.66e-16 3.05e-16 4.44e-16 6.11e-16 5.55e-16
+1.30  rotational-equality-control    12 -3.122769444831e-11 -3.122769444154e-11 -3.122769444154e-11 +2.014282105354e-02
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 6.66e-16 1.78e-15 4.16e-16 5.55e-16 6.66e-16 7.63e-16
+1.30  BDS equator test: Q=+4.169e-33, b_N=+0.000e+00, direct Psi=-1.112026359143e+00, -eta(Y)^2=-1.112026359143e+00
+0.72  single-z-P2                     7 -3.798209652536e+00 -3.798209652536e+00 -3.798209652536e+00 -5.047521180850e+00
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 1.33e-15 1.33e-15 9.44e-16 3.55e-15 2.66e-15 1.11e-15
+0.72  single-z-P2                    12 -3.824077847669e+00 -3.824077847669e+00 -3.824077847669e+00 -5.161926130872e+00
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 6.66e-16 2.11e-15 1.22e-15 6.22e-15 4.88e-15 1.86e-15
+0.72  single-x-P3+x/5                 7 -2.558730344275e+01 -2.558730344275e+01 -2.558730344275e+01 -3.187343477620e+01
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 1.33e-15 1.33e-15 8.17e-15 2.49e-14 1.42e-14 4.22e-15
+0.72  single-x-P3+x/5                12 -2.530911670754e+01 -2.530911670754e+01 -2.530911670754e+01 -3.066913866156e+01
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 6.66e-16 2.11e-15 1.66e-14 2.84e-14 1.78e-14 1.09e-14
+0.72  three-rotations-plus-h2         7 -1.224025787647e+02 -1.224025787647e+02 -1.224025592509e+02 -1.384756499314e+02
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 1.33e-15 1.33e-15 1.50e-14 7.11e-14 3.20e-14 6.66e-15
+0.72  three-rotations-plus-h2        12 -1.246591814805e+02 -1.246591814805e+02 -1.246591814833e+02 -1.473048915901e+02
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 6.66e-16 2.11e-15 2.66e-14 1.28e-13 5.33e-14 1.82e-14
+0.72  rotational-equality-control     7 -6.504631079125e-06 -6.504631079115e-06 -6.504631079115e-06 -8.406463620399e-02
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 1.33e-15 1.33e-15 3.61e-16 3.33e-16 5.27e-16 5.55e-16
+0.72  rotational-equality-control    12 +9.356746282925e-10 +9.356746289498e-10 +9.356746289498e-10 -8.394868743603e-02
+      max errors K_S, K_N, Fh1, Q, b_N, b_S: 6.66e-16 2.11e-15 4.44e-16 5.55e-16 1.07e-15 7.63e-16
+0.72  BDS equator test: Q=+9.905e-33, b_N=+0.000e+00, direct Psi=-2.641671884784e+00, -eta(Y)^2=-2.641671884784e+00

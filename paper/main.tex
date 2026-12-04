@@ -1,0 +1,1120 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,vmargin=0.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Local product rigidity for positively curved surfaces},
+  pdfauthor={Xiang Qiu},pdfsubject={Local product rigidity and sectional curvature}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\F}{\mathcal F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\V}{\mathcal V}
+\newcommand{\T}{\mathcal T}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+
+\title{Local product rigidity for positively curved surfaces}
+\author{Xiang Qiu\\{\small Independent researcher}}
+\date{4 December 2026 \quad (v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The product of two closed connected positively curved surfaces is
+locally rigid among smooth metrics of nonnegative sectional curvature,
+in \(C^{14}\) and every finer \(C^k\) topology, exactly when at least
+one factor has no nonzero Killing field. For sufficiency, we isolate
+the mixed modes arising from the
+Killing fields of the first factor. An average of sectional-curvature
+numerators over tilted planes controls these modes. A projection defined
+using the varying product metric cancels the mixed term that would
+otherwise require two derivatives of the complementary modes.
+For necessity, a diagonal circle Cheeger deformation produces
+arbitrarily close nonnegatively curved metrics whose curvature
+operators rule out a product splitting.
+\end{abstract}
+
+\section{Statement and relation to earlier work}
+
+\begin{theorem}\label{thm:main}
+Let \((M_i,g_i)\), \(i=1,2\), be closed connected smooth surfaces of
+positive Gaussian curvature. Suppose at least one \(g_i\) has no
+nonzero Killing field, and put \(g_0=g_1\oplus g_2\). There is
+\(\eps>0\), depending on \(g_0\) and the fixed norm, such that every
+smooth metric \(g\) on \(M_1\times M_2\) with
+\(\sec_g\ge0\) and \(\|g-g_0\|_{C^{14}}<\eps\) admits a smooth
+diffeomorphism \(\phi\) isotopic to the identity and smooth metrics
+\(a_i\) on the specified \(M_i\) with \(\phi^*g=a_1\oplus a_2\).
+\end{theorem}
+
+\begin{corollary}
+The conclusion holds near the product of a unit round two-sphere
+and any closed connected positively curved surface without nonzero
+Killing fields. More generally, no metric with strictly positive
+sectional curvature lies in the neighborhood of Theorem~\ref{thm:main}.
+\end{corollary}
+
+\begin{proposition}\label{prop:two-killing}
+Let \((M_i,g_i)\), \(i=1,2\), be closed connected smooth surfaces
+of positive Gaussian curvature, each with a nonzero Killing field.
+There are smooth metrics \(g_t\), \(t>0\), on \(M_1\times M_2\)
+with \(\sec_{g_t}\ge0\) and \(g_t\to g_1\oplus g_2\) in
+\(C^\infty\) as \(t\downarrow0\), such that no \(g_t\) is
+isometric to a product of two Riemannian surfaces.
+\end{proposition}
+
+\begin{proof}
+The flow of a nonzero Killing field on each compact surface is a
+nontrivial one-parameter subgroup of its compact Lie group of isometries
+\cite{MS}. The closure is a connected compact abelian Lie group of
+positive dimension, hence a torus. A nonzero vector in its integral
+lattice generates a circle subgroup. Its action by isometries is
+effective since this is a subgroup of the isometry group. Let \(V_i\)
+generate the chosen circle on \(M_i\), with period \(2\pi\).
+
+Each \(V_i\) has a zero \(p_i\). On an oriented surface this follows
+from Poincar\'e--Hopf because Gauss--Bonnet gives positive Euler
+characteristic. On a nonorientable surface, including
+\(\mathbb{RP}^2\), lift \(V_i\) and the metric to the orientation
+double cover. The cover again has positive Euler characteristic, so
+the lifted field has a zero, which projects to a zero of \(V_i\).
+The point \(p_i\) is fixed by the circle. Its infinitesimal isotropy
+\(\nabla V_i(p_i)\) is skew and nonzero. Indeed, if it vanished, every
+flow isometry would fix \(p_i\) with identity derivative. Such an
+isometry is the identity in exponential coordinates at \(p_i\),
+and then on the connected surface by continuation along geodesics.
+This would contradict the nontrivial action. In dimension two a
+nonzero skew endomorphism is invertible.
+
+Put \(g_0=g_1\oplus g_2\), \(V=V_1+V_2\), and
+\(\xi=g_0(V,\cdot)\). Let \(\rho\) be the diagonal circle action on
+\(M_1\times M_2\). The map \((x,e^{i\theta})\mapsto\rho_{-\theta}(x)\)
+identifies the quotient by the free action
+\((x,e^{i\theta})\mapsto(\rho_s(x),e^{i(\theta+s)})\) with
+the original product manifold. Use the metric \(g_0+t^{-1}d\theta^2\)
+upstairs. The quotient squared norm of \(Z\), at \((x,1)\),
+is the minimum over \(\sigma\in\mathbb R\) of
+\(g_0(Z+\sigma V,Z+\sigma V)+t^{-1}\sigma^2\).
+This gives the Cheeger deformation
+\begin{equation}\label{eq:cheeger}
+ g_t=g_0-\frac{t}{1+t|V|_{g_0}^2}\,\xi\otimes\xi .
+\end{equation}
+The formula extends smoothly to \(t=0\), and the submersion
+formula for horizontal planes gives \(\sec_{g_t}\ge0\)
+\cite[p.~623]{Cheeger}.
+
+At \(p=(p_1,p_2)\), write \(e_i,f_\alpha\) for orthonormal factor
+normal frames, and put
+\(A_{ij}=\nabla_i(V_1^\flat)_j\),
+\(B_{\alpha\beta}=\nabla_\alpha(V_2^\flat)_\beta\).
+The perturbation \(r=g_t-g_0\) and its first derivative vanish
+at \(p\). Thus \eqref{eq:four}, with background \(g_0\), gives
+\[
+\begin{aligned}
+ 2T_{g_t}(e_i,f_\alpha,f_\beta,e_j)
+  &=\partial_i\partial_\beta r_{\alpha j}
+    +\partial_j\partial_\alpha r_{i\beta}
+    -\partial_i\partial_j r_{\alpha\beta}
+    -\partial_\alpha\partial_\beta r_{ij}\\
+  &=2tA_{ij}B_{\alpha\beta}.
+\end{aligned}
+\]
+Indeed the last two derivatives vanish since each diagonal
+block of \(r\) is quadratic in the respective factor field,
+which is zero at its fixed point. The mixed derivatives are
+those of \(-t(V_1^\flat)_j(V_2^\flat)_\alpha\) at \(p\);
+the two skew identities give the displayed sign.
+Since \(g_t=g_0\) at \(p\), the curvature operator restricted
+as a bilinear form to the four mixed bivectors has matrix
+\(t A\otimes B\) and rank four. The full operator therefore
+has rank at least four at \(p\). On a product of two surfaces,
+only the two factor area bivectors can contribute to the
+curvature operator, so its rank is at most two everywhere.
+Rank is invariant under isometry, giving the claimed obstruction.
+\end{proof}
+
+For \(k\in\{14,15,\ldots\}\cup\{\infty\}\), call \(g_0\)
+\emph{\(C^k\)-locally product rigid} if a neighborhood of \(g_0\)
+in the space of smooth metrics with its \(C^k\) topology has
+the following property: every metric in it with nonnegative
+sectional curvature is isometric to a product of two Riemannian
+surfaces. For \(k=\infty\) use the smooth topology.
+
+\begin{corollary}\label{cor:iff}
+Let \(g_0=g_1\oplus g_2\) be a product of two closed connected
+smooth surfaces of positive Gaussian curvature. For every
+\(k\in\{14,15,\ldots\}\cup\{\infty\}\), \(g_0\) is
+\(C^k\)-locally product rigid if and only if at least one
+factor has no nonzero Killing field.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:main} gives sufficiency in \(C^{14}\), with the
+stronger conclusion that the product uses the original factors.
+Its neighborhood is open in each of the finer topologies.
+If both factors have a nonzero Killing field,
+Proposition~\ref{prop:two-killing} gives a smooth-convergent
+family of counterexamples that meets every such neighborhood.
+\end{proof}
+
+\subsection{Relation to earlier work}
+
+Theorem~I.3.1 of Burago--Qiu \cite{BQ} proves neighborhood rigidity
+on \(S^2\times S^2\) when both factors lack Killing fields.
+Their Theorem~II.1.1 gives smooth strictly positively curved
+approximations to the product of two unit round spheres. The present
+proof addresses the case where the first factor can have Killing
+fields and the second lacks them. It combines the fixed-product
+slice, the factorwise operator decomposition, the projection along
+Lie derivatives and the exact curvature numerator from \cite{Qiu}
+with a separation of the surviving mixed modes and a second-order
+estimate for those modes.
+
+Bourguignon--Deschamps--Sentenac \cite{BDS73}, Lemma~5.4 and
+Proposition~5.5, give the Taylor expansion at mixed planes and a
+necessary second-order test in nearby planes. Their Proposition~5.7
+applies the test to a round first factor and a single mixed tensor
+formed from a Killing one-form and a one-form on the second factor,
+with both jet coefficients having zero mixed-curvature linearization.
+Section~\ref{sec:jet} uses this same tilted-plane test with a general
+second coefficient and evaluates its average. For two unit round
+spheres, Bourguignon \cite[\S5, pp.~36--37]{B75} states that the
+first jet of a strongly nonnegative geometric variation is a first
+jet of Cheeger's construction, and points to the first Laplace
+eigenvalue bound in the proof. The surface inequality used here
+instead retains the actual Gaussian curvature in the tilt cost.
+It is the two-dimensional case of Andrews's weighted inequality,
+attributed to unpublished work of Andrews in
+\cite[Proposition~4.2 and reference~1]{GS}. The square identity in
+that proof gives the fixed-input equality condition in terms of
+Killing one-forms.
+The comparison with Bourguignon concerns the history of the
+second-order test. The proof below does not invoke his classification.
+
+We were unable to consult the relevant parts of Bourguignon's
+1974 thesis, his 1981 seminar chapter and the remainder of
+\S4 of \cite{B75}, or the relevant original text of Strake's 1986
+thesis and \cite[\S4]{Strake}.
+
+\section{A fixed slice and a nearby product}\label{sec:slice}
+
+From now on \(g_2\) has no nonzero Killing field. Norms are taken
+using a fixed finite smooth atlas and \(g_0\), with a fixed
+partition of unity for coordinate norms. We use
+\(\delta_g=-\diver_g\) and \(S_g\lambda=\operatorname{sym}\nabla^g\lambda\),
+with the factor \(1/2\) in the symmetrization. Write \(\delta_0=\delta_{g_0}\)
+and \(S_0=S_{g_0}\). Let \(\K_0=\ker S_0\) be the space of Killing
+one-forms on the product. The \(22\) block of the Killing equation
+makes the second component of a Killing field, for each fixed
+first coordinate, a Killing field on \(M_2\). It vanishes. The
+mixed block then forces the first component to be independent of
+the second coordinate. Thus \(\K_0\) consists exactly of the lifts
+of the Killing one-forms of \(g_1\). The argument includes \(\K_0=0\).
+
+Set \(\delta=\|g-g_0\|_{C^{14}}\) and let \(\alpha=1/2\).
+The slice theorem goes back to Ebin \cite[Theorem~7.4]{Ebin}.
+For the affine Hölder slice, see Haslhofer
+\cite[Theorem~3.1 and Remark~3.2]{Has}. We use the inverse
+gauge of Biquard \cite[\S2.9, (2.9.6)--(2.9.7)]{Biq} and record
+the estimates and the treatment of the stabilizer below. Write
+\(\psi(z)=\exp^{g_0}_z V(z)\), \(s=\psi^*g_0\), and solve
+\begin{equation}\label{eq:gauge}
+ P_{\K_0^\perp}\delta_s g=0,\qquad V^\flat\in\K_0^\perp .
+\end{equation}
+Orthogonality and the projection in \eqref{eq:gauge} use \(g_0\).
+The equation is smooth from \(C^{11,\alpha}\) to
+\(C^{9,\alpha}\) with \(g\) a parameter in \(C^{10,\alpha}\):
+the only composition with \(\psi\) is that of the fixed smooth
+background, and \(\delta_s\) uses at most one derivative of \(s\).
+Since \(\delta_s s=0\), the derivative at \((\Id,g_0)\) is
+\(-2S_0^*S_0\) on the fixed orthogonal complement. Its principal
+symbol up to sign is \(|\xi|^2I+\xi\otimes\xi\); ellipticity,
+self-adjointness and the Schauder estimate give the claimed
+isomorphism of these complemented Hölder spaces
+\cite[Lecture~I, \S\S3--4 and 8]{Taylor}. The implicit
+function theorem gives \(\|V\|_{C^{11,\alpha}}\le C\delta\).
+
+For a fixed basis \(e_i\) of \(\K_0\), the residual \(\ell=\delta_s g\)
+has the form \(\sum_i c_i e_i\). Since \(\psi:(M_1\times M_2,s)
+\to(M_1\times M_2,g_0)\) is an isometry, \(S_s(\psi^*e_j)=0\).
+Integration by parts gives
+\[
+  0=(\ell,\psi^*e_j)_{L^2(s)}
+    =\sum_i c_i(e_i,\psi^*e_j)_{L^2(s)} .
+\]
+The cross-Gram matrix is close to the invertible Gram matrix at
+the identity, by \(C^1\) closeness. Thus \(\ell=0\). For \(\K_0=0\),
+\eqref{eq:gauge} is already the full equation. Set \(\phi=\psi^{-1}\).
+Naturality gives \(\delta_0\phi^*g=0\).
+
+For clarity, the two regularity arguments are separate. In a coordinate
+chart, the second-derivative part of the pullback Christoffel symbol is
+\((D\psi)^{-1\,k}_{\ \ \lambda}\,\partial_{ij}\psi^\lambda\).
+Thus the full equation \(\delta_sg=0\) is a quasilinear second-order
+system for \(\psi\), whose principal coefficients depend on
+\((z,\psi,D\psi,g)\). For small \(\delta\) its symbol is uniformly
+strongly elliptic, up to the same overall sign as the linearization.
+Differentiating the equation in local charts and applying interior
+Schauder estimates bootstraps smooth input to smooth \(\psi\).
+Higher derivatives of \(g\) used in this bootstrap do not enter the
+smallness estimates. For those estimates, \(C^{14}\) bounds
+\(C^{10,\alpha}\). The inverse has
+\(\|\phi-\Id\|_{C^{11,\alpha}}\le C\delta\) in charts, by the
+inverse matrix formula for \(D\phi\), the chain rule and the
+uniform bounds for \(\psi\) and its inverse Jacobian. Write
+\(\phi^*g-g_0=\phi^*(g-g_0)+(\phi^*g_0-g_0)\). The two pullback
+factors \(D\phi\) use one derivative and leave \(C^{10,\alpha}\).
+The chain rule bounds \(\|\phi^*(g-g_0)\|_{C^{10,\alpha}}\) by
+\(C\|g-g_0\|_{C^{10,\alpha}}\) when \(\phi\) has the uniform
+\(C^{11,\alpha}\) bound above. Smoothness of the fixed \(g_0\)
+gives the second summand's bound by
+\(C\|\phi-\Id\|_{C^{11,\alpha}}\). For small \(V\) the maps
+\(z\mapsto\exp^{g_0}_z(tV(z))\)
+are diffeomorphisms for \(0\le t\le1\), giving the asserted isotopy.
+
+Let \(\pi_P\) average each diagonal block over the other factor
+using its fixed normalized \(g_i\)-area and discard the mixed block.
+Its image \(P\) is the space of product tensors. Set
+\[
+ h=\phi^*g-g_0,\qquad a=g_0+\pi_Ph=a_1\oplus a_2,\qquad r=h-\pi_Ph.
+\]
+Averaging each component of \(\delta_0h=0\) over its passive
+factor removes the mixed divergence by closedness and gives
+\(\delta_0\pi_Ph=0\). Thus
+\begin{equation}\label{eq:r}
+ \pi_Pr=0,\quad \delta_0r=0,\qquad
+ \|a-g_0\|_{C^{10,\alpha}}+\|r\|_{C^{10,\alpha}}\le C\delta .
+\end{equation}
+In the remainder, estimates with \(C\) are uniform for \(a\) in
+this neighborhood. They may depend on the fixed factors and atlas,
+the indicated exponents and fixed operator inverse norms. The
+curvatures \(K_i\) of \(a_i\) have a common positive lower bound
+and a common upper bound from \eqref{eq:r}. All moving norms and
+normalized measures used below are uniformly equivalent to their
+fixed counterparts at the orders indicated.
+
+\section{Reconstruction away from the mixed modes}\label{sec:reconstruction}
+
+On the \(i\)-th factor let \(H_i=\nabla_i^2\), \(Z_i=\ker d_i^*\)
+on one-forms, \(E_i=d_i(d_i^*d_i)^\dagger d_i^*\) the orthogonal
+projection onto exact one-forms, and \(S_i=S_{a_i}\).
+The dagger denotes the scalar Poisson inverse on the zero-mean
+space. Start with a fixed orthonormal basis of \(\K_{g_1}=\ker S_{g_1}\).
+Apply \(1-E_1\) and orthonormalize in the moving
+\(L^2(a_1)\) inner product, using normalized area. Denote the result
+by \(\kappa^a_1,\ldots,\kappa^a_d\), \(d=\dim\K_{g_1}\), and their
+orthogonal projection by \(\Pi_1\). Put \(\Pi_2=0\).
+All constructions take place on the original surfaces. If \(d=0\)
+the basis is empty and \(\Pi_1=0\).
+
+To check the uniform bounds here, solve the scalar Poisson equations
+with right sides \(d_{a_1}^*\kappa_i^{g_1}\). These are \(O(\delta)\)
+in \(C^{8,\alpha}\), since the fixed forms are \(g_1\)-coclosed.
+A uniform inverse follows by adding the moving mean projection and
+perturbing the invertible scalar operator at \(g_1\) in
+\(C^{10,\alpha}\to C^{8,\alpha}\).
+Taking one derivative of the solutions and orthonormalizing costs
+at most the bound already available in \eqref{eq:r}.
+In particular \(\kappa_i^a-\kappa_i^{g_1}=O_{C^8}(\delta)\) and
+\(S_1\kappa_i^a=O_{C^7}(\delta)\).
+The dimensions of the actual Killing spaces of \(a_i\) do not
+enter the construction.
+
+Write a tensor \(t\) in blocks \((b_t,m_t,d_t)\), where
+\(m_t(X,Y)=t(X,Y)\) for \(X\in TM_1,\ Y\in TM_2\).
+Define
+\begin{equation}\label{eq:w}
+ m_w=\Pi_1(1-E_2)m_r=\sum_{i=1}^{d}\kappa_i^a\otimes\eta_i,\qquad
+ w=(0,m_w,0),\qquad v=r-w .
+\end{equation}
+Here each \(\eta_i\in Z_2\), and \(\delta_aw=0\).
+Factor averaging, the moving Gram bound and the bounds on
+derivatives of the basis give
+\[
+ W^2:=\|w\|_{H^2}^2\asymp\sum_i\|\eta_i\|_{H^2(M_2)}^2 .
+\]
+The constants depend on the fixed basis and the neighborhood just
+specified. The factor projections are bounded on \(H^5\) by the
+Poisson and finite-rank estimates; the four-dimensional embedding
+\(H^5\hookrightarrow C^2\) gives \(\|w\|_{C^2}\le C\delta\).
+
+The mixed curvature linearization at \(a\) is
+\begin{equation}\label{eq:F}
+ \F_a t=S_1S_2m_t-\tfrac12H_1d_t-\tfrac12H_2b_t,\qquad
+ F_a t(X,Y)=(\F_a t)(X,X;Y,Y).
+\end{equation}
+For example, in a product-normal frame, the first derivative of
+the lowered curvature on a mixed plane is
+\(\nabla_X\nabla_Ym_t(X,Y)-\nabla_X^2d_t(Y,Y)/2-
+\nabla_Y^2b_t(X,X)/2\), by the connection formula below.
+Separate polarization gives \eqref{eq:F}.
+The \(L^p\) norms of the two versions are equivalent by the
+finite-dimensional norm equivalence on separately symmetric
+two-by-two tensors, integrated with the product measure and
+unit-circle probabilities. We use \(p=4/3\).
+
+Write \(P'_i=1-\Pi_i\) and set
+\[
+ L_i=P'_iS_i^*S_iP'_i+\Pi_i,\qquad Q_i=L_i^{-1}P'_iS_i^* .
+\]
+The operators act on one-forms, with adjoints taken in the factor
+metric. At the fixed metric, \(L_i\) is an elliptic operator plus
+a smoothing finite-rank term. Its kernel and adjoint kernel
+are zero by the energy identity
+\((L_i\lambda,\lambda)=\|S_iP'_i\lambda\|_2^2+\|\Pi_i\lambda\|_2^2\).
+For \(W^{1,p}\to W^{-1,p}\) this pairing is only used after
+elliptic regularity makes the distributional kernel and dual
+kernel smooth. A parametrix gives the Fredholm property in these
+spaces and in \(H^{j+1}\to H^{j-1}\), \(0\le j\le5\)
+\cite[Lecture~I, (3.28), (4.5)--(4.10) and \S8]{Taylor}.
+It follows that the fixed operator is an isomorphism on each scale.
+
+For the perturbation, identify the negative space with the dual
+of the fixed \(W^{1,p'}\) space. The moving density and fiber
+metric induce uniformly bounded changes of the pairing. In the weak
+form one integration by parts leaves coefficients involving only
+\(a_i\) and its first derivatives, together with the finite-rank
+projections acting on positive spaces and by duality. The difference
+from the fixed weak operator is \(O(\delta)\) in norm.
+In the strong Hilbert scales the unprojected local second-order
+operator has leading coefficients depending on \(a_i\), first-order
+coefficients depending on at most one derivative, and zero-order
+coefficients depending on at most two derivatives. In
+\(H^{j+1}\to H^{j-1}\) for \(1\le j\le5\), the product rule uses
+at most \(j+1\le6\) coefficient-generating metric derivatives.
+The finite-rank kernels are controlled by the \(C^8\) bound on the
+modes; the \(j=0\) case uses the weak form. Applying a Neumann
+series to each fixed inverse yields the moving inverses with
+uniform constants. This uses neither a fixed dimension for \(\ker S_i\)
+at \(a_i\) nor a lower bound on its small positive eigenvalues.
+
+Define projections on factor symmetric tensors by
+\[
+ A_i=S_iE_iQ_i,\qquad B_i=S_i(1-E_i)Q_i,\qquad J_i'=1-S_iQ_i .
+\]
+The inverse preserves \(P'_i\), so \(Q_iS_i=P'_i+Q_iS_i\Pi_i\)
+and \(\Pi_iQ_i=0\). As \(\Pi_i\) projects onto coclosed forms,
+\(E_i\Pi_i=\Pi_iE_i=0\). On \(\im(S_iQ_i)\), \(A_i,B_i\)
+are complementary projections onto \(\im H_i\) and
+\(S_i(Z_i\cap\im P'_i)\);
+\(J_i'\) is the remaining projection. Indeed \(Q_iS_i\) is the
+identity on \(\im P'_i\), so the two compositions act as the
+identity on their respective ranges and kill the other range.
+The projections need not be orthogonal. The factor estimates
+give \(Q_i:L^p\to W^{1,p}\) and \(Q_i:H^5\to H^6\).
+For \(E_i\) on \(W^{1,p}\) use the scalar inverse
+\(L^p\to W^{2,p}\) for the Laplacian plus its mean projection,
+and for \(E_i\) on \(H^6\) use the inverse \(H^5\to H^7\).
+In both applications \(d_i^*\) and \(d_i\) each cost one
+derivative, balanced by the two derivatives gained by the
+inverse. The same fixed-inverse perturbation gives uniform
+bounds, using at most six metric derivatives in the high
+scalar scale.
+
+For a separately symmetric tensor \(T\), set
+\begin{equation}\label{eq:R}
+ (R_aT)_b=-2H_2^\dagger A_2T,\quad
+ (R_aT)_d=-2H_1^\dagger A_1(1-A_2)T,\quad
+ (R_aT)_m=Q_1Q_2B_1B_2T .
+\end{equation}
+Here \(H_i^\dagger\) inverts the Hessian on its image by taking the trace and solving
+the zero-mean scalar equation with the corresponding trace sign.
+Factor applications commute with derivatives in the passive
+variable. By Fubini and the factor estimates just proved,
+\[
+ \|R_aT\|_{L^p}\le C\|T\|_{L^p},\qquad
+ \|R_aT\|_{H^5}\le C\|T\|_{H^5}.
+\]
+For the second bound distribute each derivative among the two
+factors, with total order at most five. Each factor map has
+order at most zero at these scales. The constants use the fixed
+factor inverse bounds and at most the coefficient bounds given
+above.
+
+The reconstruction assertion is
+\begin{equation}\label{eq:modulo}
+  v-R_a\F_a v\in P+\{\Lie_Ua: U\text{ smooth}\}.
+\end{equation}
+To prove it, subtract a Lie derivative to remove
+\(E_1m_v\) and \((1-E_1)E_2m_v\). Namely its covariant vector
+components \(u,u'\) are chosen by the scalar Poisson inverses
+so that \(d_2u=(1-E_1)E_2m_v\) and \(d_1u'=E_1m_v\).
+Its blocks are \((2S_1u,d_2u+d_1u',2S_2u')\), which
+\(\F_a\) kills by commutation of the distinct factor derivatives.
+The remaining mixed block
+\(\bar m=(1-E_1)(1-E_2)m_v\) is coclosed in both variables.
+Moreover \(\Pi_1\bar m=\Pi_1(1-E_2)(m_r-m_w)=0\)
+by \eqref{eq:w}. In \(T=\F_a v\), \(B_1B_2T=S_1S_2\bar m\),
+and \(Q_1Q_2\) recovers \(\bar m\) exactly. The two diagonal
+outputs of \eqref{eq:R} reproduce \(A_2T\) and \(A_1(1-A_2)T\)
+under \(\F_a\). All other components of \(T\) are zero by its
+block expression. The residual has only diagonal blocks \(b,d\)
+with \(H_1d+H_2b=0\). Subtract their passive averages in the
+moving factor measures.
+Applying \(1-A_1\) and taking the trace in the second variable
+gives a harmonic, zero-mean tensor coefficient in that variable,
+hence \((1-A_1)b=0\). Exchanging the factors gives \((1-A_2)d=0\).
+Write \(b=H_1U_0,d=H_2V_0\), using potentials with zero moving
+means in both variables. Taking both traces gives
+\(\Delta_1\Delta_2(U_0+V_0)=0\). Connectedness of each closed factor
+and the zero means give \(U_0+V_0=0\).
+The remaining diagonal tensor is the Lie derivative with
+covariant generator \((d_1U_0,d_2V_0)/2\), which has zero mixed
+block. This proves \eqref{eq:modulo}.
+
+The map \(R_a\) can also be applied to \(\F_a w\), irrespective of the
+scope of \eqref{eq:modulo}. Indeed
+\(\F_a w=\sum_i S_1\kappa_i^a\otimes S_2\eta_i\).
+Because \(S_2\eta_i\in\im B_2\), the \(b\) output vanishes.
+In the \(m\) output the second factor reduces to \(\eta_i\);
+in the \(d\) output it is \(S_2\eta_i\). The corresponding
+first-factor coefficients are \(Q_1B_1S_1\kappa_i^a\) and
+\(-2H_1^\dagger A_1S_1\kappa_i^a\). They are \(O(\delta)\)
+in \(H^1(M_1)\) by the factor bounds. Thus
+\begin{equation}\label{eq:leak}
+\|R_a\F_a w\|_{H^1}\le C\delta W.
+\end{equation}
+
+\section{The complementary estimate}\label{sec:complement}
+
+Let \(\V\) be the space of vector fields whose two components
+have zero averages in the passive variables, in the fixed
+product measure. Define \(\T_a\) on tensors by first subtracting
+\(\pi_Pt\), then solving in \(\V\)
+\[
+ \delta_0\Lie_Ua=\delta_0(t-\pi_Pt)
+\]
+with indices raised by \(g_0\), and then subtracting \(\Lie_Ua\).
+The right side has zero passive means. Also
+\(\pi_P\Lie_Ua=0\) on \(\V\) since \(a\) is a product.
+Thus the operator on the left preserves \(\V\), for every \(a\).
+At \(g_0\) it is \(2S_0^*S_0\), with the fixed identification,
+and is invertible on \(\V\). Indeed the entire Killing kernel
+lies in the orthogonal complementary space of factorwise
+vector fields, and the operator is self-adjoint and preserves
+both spaces. The fixed inverse restricts to \(\V\) in the
+weak and high scales as well: the passive averaging projections
+are bounded there and commute with the fixed operator.
+The weak-form argument of Section~\ref{sec:reconstruction}
+gives the perturbation inverse in \(W^{1,p}\to W^{-1,p}\)
+using \(C^1\) coefficient control. For \(H^2\to L^2\) and
+\(H^6\to H^4\) the product rule uses at most two and six
+metric derivatives, respectively. These bounds and the fixed
+inverse norms uniformly control \(\T_a\) in \(L^p,H^1,H^5\).
+
+The map \(\T_a\) annihilates product tensors and all
+\(\Lie_Ua\): the passive average of \(U\) is a factorwise
+vector field, whose Lie derivative of \(a\) is a product
+tensor. The map fixes every tensor in the fixed
+slice with vanishing passive diagonal means, including \(r\).
+Moreover \(\pi_Pw=0\) and \(\delta_aw=0\), so
+\[
+ \|\T_aw-w\|_{H^1}\le C\|(\delta_0-\delta_a)w\|_2
+                    \le C\delta\|w\|_{H^1}.
+\]
+Using \eqref{eq:modulo} and \eqref{eq:leak} therefore gives the
+exact decomposition
+\begin{equation}\label{eq:z}
+ \begin{aligned}
+ v&=z+e,\qquad z=\T_aR_a\F_a r,\\
+ e&=\T_aw-w-\T_aR_a\F_a w,\qquad \|e\|_{H^1}\le C\delta W .
+ \end{aligned}
+\end{equation}
+
+\paragraph{The lowered curvature identity.}
+For \(g'=a+r\) write \(T_{g'}(P,B,C,H)=g'(R^{g'}(P,B)C,H)\),
+using the convention \(T_\ell(X,JX,JX,X)>0\) on a
+positively curved surface. Put \(A=\nabla^{g'}-\nabla^a\) and
+\[
+ D_r(P,B,H)=
+ \tfrac12\{(\nabla_P^a r)(B,H)+(\nabla_B^a r)(P,H)
+                          -(\nabla_H^a r)(P,B)\}.
+\]
+Then \(g'(A(P,B),H)=D_r(P,B,H)\). For arbitrary four vectors,
+\begin{equation}\label{eq:four}
+\begin{aligned}
+ T_{g'}(P,B,C,H)
+ ={}&T_a(P,B,C,H)+r(R^a(P,B)C,H)\\
+ &+(\nabla_P^aD_r)(B,C,H)-(\nabla_B^aD_r)(P,C,H)\\
+ &+g'(A(B,H),A(P,C))-g'(A(P,H),A(B,C)).
+\end{aligned}
+\end{equation}
+For the verification, expand the curvature difference as
+\[
+ (\nabla_P^a A)(B,C)-(\nabla_B^a A)(P,C)
+        +A(P,A(B,C))-A(B,A(P,C)).
+\]
+Bringing \(g'\) inside the two derivatives introduces
+\(-(\nabla_P^a r)(A(B,C),H)+(\nabla_B^a r)(A(P,C),H)\).
+Inserting
+\((\nabla_P^a r)(U,H)=g'(A(P,U),H)+g'(U,A(P,H))\)
+cancels the nested connection terms and yields the last line
+of \eqref{eq:four}. The first two lines are the background
+and the full linear variation \(T'_a[r]\). The last line is a
+contraction of two first derivatives of \(r\) with \((a+r)^{-1}\).
+This is the form of the exact numerator used below. A coordinate
+form of the underlying identity appears in \cite[Sublemma~3.7,
+equation~(3.8)]{BDS72}.
+
+Let \(Z_a=U_{a_1}M_1\times U_{a_2}M_2\) and let \(\mu_a\)
+be the product of the two normalized areas and the two
+unit-circle probability measures. For \(a\)-unit \(X,Y\) in
+opposite factors, the angular second moments give
+\[
+  \mathbb E_{X,Y} F_a r
+   =\tfrac14\diver_1\diver_2m_r
+      -\tfrac18\Delta_1\tr_2 d_r-\tfrac18\Delta_2\tr_1 b_r ,
+\]
+where the scalar Laplacians in this expression are traces of
+Hessians. All three terms integrate to zero on the closed
+factors, so \(\int_{Z_a}F_ar\,d\mu_a=0\).
+On the unperturbed mixed pair, \eqref{eq:four} gives the
+curvature numerator \(F_a r+|A(X,Y)|_{g'}^2-
+g'(A(X,X),A(Y,Y))\). Its nonnegativity follows from
+\(\sec_{g'}\ge0\) on just those planes. Thus
+\[
+ G:=\|F_a r\|_{L^1(Z_a)}
+       =2\int_{Z_a}(F_ar)^-\,d\mu_a\le C\|\nabla^a r\|_2^2,
+ \qquad \|F_a r\|_\infty\le C\delta.
+\]
+The constants use the uniform metric equivalence and the
+two-derivative bound in \eqref{eq:r}. Interpolation gives
+\(\|z\|_{4/3}\le C\delta^{1/4}G^{3/4}\).
+Also \(\|z\|_{H^5}\le C\delta\) by the two order-zero maps and
+the two derivatives in \(\F_a\), requiring at most seven
+derivatives of \(r\). The fixed four-dimensional
+\(H^1\hookrightarrow L^4\) embedding gives
+\(L^{4/3}\hookrightarrow H^{-1}\). The Hilbert-scale
+interpolation between \(H^{-1}\) and \(H^5\), with weights
+\(2/3,1/3\), follows from H\"older's inequality on the spectral
+expansion of one plus the fixed rough Laplacian. Hence
+\[
+ \|z\|_{H^1}^2\le C\|z\|_{H^{-1}}^{4/3}\|z\|_{H^5}^{2/3}
+                   \le C\delta G.
+\]
+Combining with \eqref{eq:z} gives
+\(\|v\|_{H^1}\le C\sqrt\delta(\|v\|_{H^1}+\|w\|_{H^1})
+  +C\delta W\).
+Absorbing the first term for small \(\delta\) yields
+\begin{equation}\label{eq:vsmall}
+ \|v\|_{H^1}\le C\sqrt\delta\, W.
+\end{equation}
+
+\section{Tilted planes and their averaged deficit}\label{sec:tilt}
+
+Work locally in oriented frames with \(J_i\) the positive
+quarter turn; the quantities used in integrals are invariant
+under changes of orientation as explained below. For a perturbation
+\(t=(b_t,m_t,d_t)\), let \(C_t=a^{-1}D_t\) be the linear
+connection difference and set
+\[
+ \begin{gathered}
+ f_t=*_2d_2[m_t(X,\cdot)],\qquad k_t=*_1d_1[m_t(\cdot,Y)],\\
+ Q_a(t)=|C_t(X,Y)|_a^2-\langle C_t(X,X),C_t(Y,Y)\rangle_a,\\
+ b_2(t)=T'_a[t](X,Y,Y,J_2Y),\qquad
+ b_1(t)=T'_a[t](Y,X,X,J_1X).
+ \end{gathered}
+\]
+The derivatives \(Y f_t,X k_t\) are along the indicated
+factor with the other factor's vector held fixed.
+The index on \(b_i(t)\) here names the tilt direction and
+distinguishes it from the diagonal tensor \(b_t\).
+At a given point use factor frames that are parallel to first
+order. Formula \eqref{eq:four} gives
+\begin{equation}\label{eq:b2}
+ 2b_2(t)=
+ X\{(\nabla_Y d_t)(Y,J_2Y)-(\nabla_{J_2Y}d_t)(Y,Y)\}-Y f_t.
+\end{equation}
+Indeed \(R^a(X,Y)=0\), and the two connection components
+differentiated are \(D_t(Y,Y,J_2Y)=
+(\nabla_Yd_t)(Y,J_2Y)-(\nabla_{J_2Y}d_t)(Y,Y)/2\) and
+\(D_t(X,Y,J_2Y)=((\nabla_Xd_t)(Y,J_2Y)+f_t)/2\);
+the different-factor derivatives commute. Swapping \(X,Y\)
+and the factors gives \(b_1\), with \(b_t,k_t\) in place
+of \(d_t,f_t\). For a purely mixed tensor \(w\),
+\[
+ \begin{gathered}
+ 2 C_w(X,Y)=k_w J_1X+f_w J_2Y,\qquad
+ Q_a(w)=(f_w^2+k_w^2)/4,\\
+ b_2(w)=-Y f_w/2,\qquad b_1(w)=-X k_w/2 .
+ \end{gathered}
+\]
+Here \(C_w(X,X)\) is in the second factor and \(C_w(Y,Y)\)
+in the first, so their inner product vanishes even for moving \(a\).
+
+Take the test plane spanned by
+\[
+  X+uJ_2Y,\quad Y+sJ_1X,\qquad
+  u=-b_2(w)/K_2,\quad s=-b_1(w)/K_1.
+\]
+Let \(\rho=|u|+|s|\). Equation \eqref{eq:r}, the \(C^2\)
+and \(H^2\) bounds on \(w\), and the curvature lower bounds
+give \(\|\rho\|_\infty\le C\delta\), \(\|\rho\|_{L^2(Z_a)}\le CW\).
+Its background numerator is exactly \(K_2u^2+K_1s^2\),
+by the squared projected areas on the two factors.
+Using \eqref{eq:four} and the curvature symmetries gives
+\begin{equation}\label{eq:tilt}
+\begin{aligned}
+ \mathcal N
+   &=F_a r+Q_a(r)+2u b_2(r)+2s b_1(r)+K_2u^2+K_1s^2+\mathcal E,\\
+ |\mathcal E|&\le C\delta\bigl(|\nabla^a r|^2+\rho^2\bigr).
+\end{aligned}
+\end{equation}
+For the bound, at zero tilt replace \((a+r)^{-1}\) by \(a^{-1}\)
+in the last line of \eqref{eq:four}, with error at most
+\(C\delta|\nabla^a r|^2\). Evaluating that same quadratic term at
+tilted vectors changes it by at most \(C\rho|\nabla^a r|^2\).
+For the linear curvature tensor, the one-tilt terms are exactly
+the two displayed ones. All terms with at least two tilts are
+bounded by \(C\rho^2\|T'_a[r]\|_\infty\le C\delta\rho^2\).
+The linear tensor uses two derivatives of \(r\), all bounded
+by \eqref{eq:r}; the bound does not require a small \(H^2\)
+estimate for \(v\). In particular the one-tilt terms involving
+\(b_i(v)\) must be retained. The test vectors are independent
+and \(g'\) is positive definite, so their Gram determinant
+is positive. We use the numerator only, and hence do not
+differentiate a normalization or a denominator. In particular
+\(\mathcal N\ge0\) pointwise.
+
+\subsection{The cross terms}
+
+The term with two derivatives of \(v\) in the second factor
+satisfies the exact identity
+\begin{equation}\label{eq:cancel}
+ \int_{Z_a} \frac{b_2(w)b_2(v)}{K_2}\,d\mu_a=0.
+\end{equation}
+To verify it, write \(f_w=\sum_i\kappa_i^a(X)\omega_i\)
+with \(\omega_i=*_2d_2\eta_i\). Fix \(y,Y\). On the diagonal
+part of \eqref{eq:b2}, the average of
+\(\kappa_i^a(X)X[D]\) over \(X\) is
+\(\langle\kappa_i^a,d_1D\rangle/2\), where
+\(D=(\nabla_Yd_v)(Y,J_2Y)-(\nabla_{J_2Y}d_v)(Y,Y)\).
+Its \(x\) integral is zero by coclosedness. For the other term
+of \eqref{eq:b2}, averaging first in \(x,X\) reduces the
+first slot to a constant multiple of
+\(\beta_i(y)=\int_{M_1}\langle\kappa_i^a,m_v\rangle_1\,d\bar A_1\),
+a one-form on \(M_2\). Definition \eqref{eq:w} gives
+\((1-E_2)\beta_i=0\). Hence \(d_2\beta_i=0\) and
+the remaining factor \(Y(*_2d_2\beta_i)\) vanishes.
+The factor \(K_2(y)^{-1}\) is independent of the variables
+integrated in these steps. In particular, this cancellation uses
+the same moving product measure as the zero mean of \(F_a r\).
+
+For the first-factor tilt we need only
+\begin{equation}\label{eq:cross1}
+ \left|\int_{Z_a}\frac{b_1(w)b_1(v)}{K_1}\,d\mu_a\right|
+       \le C\|w\|_2\,\|v\|_{H^1}.
+\end{equation}
+Write \(k_w=\sum_i\gamma_i(x)\eta_i(Y)\) where
+\(\gamma_i=*_1d_1\kappa_i^a\).
+The diagonal term of the swapped formula for \(b_1(v)\)
+vanishes after averaging \(Y\) and integrating by parts using
+\(d_2^*\eta_i=0\). In the mixed term, averaging \(X\) replaces
+\((X\gamma_i)(Xk_v)\) by
+\(\langle d_1\gamma_i,d_1k_v\rangle/2\).
+Integrate by parts in \(M_1\), moving
+\(d_1^*(K_1^{-1}d_1\gamma_i)\) onto the smooth mode. This coefficient
+is a section of the first orientation line when \(M_1\) is
+nonorientable, as is \(k_v\); their product is a scalar.
+The coefficient uses at most three derivatives of the mode and one derivative
+of \(K_1\); the mode bound and \eqref{eq:r} control it uniformly.
+Now \(k_v\) needs only one derivative of \(v\).
+Cauchy--Schwarz and the Gram bound in \eqref{eq:w} give
+\eqref{eq:cross1}. For \(d=0\) both integrals vanish.
+
+\subsection{The two-dimensional Andrews deficit}
+
+On a closed connected surface \((L,\ell)\) of positive
+Gaussian curvature \(K\), let \(\eta\) be coclosed and
+\(\omega=*d\eta\). First suppose \(L\) orientable. Positive
+Ricci curvature and Bochner's identity remove the harmonic
+one-forms. Thus \(\eta=*dh\) with \(h\) of zero mean, and
+\(\omega=\Delta h\), \(\Delta=\diver\nabla\).
+Put
+\begin{equation}\label{eq:andrews}
+\begin{aligned}
+ D_\ell(\eta)&=\int_L
+   \left(\frac{|d\omega|^2}{2K}-\omega^2\right)\,d\bar A_\ell\\
+ &= 2\int_L |(\nabla^2h)^0|^2\,d\bar A_\ell
+     +\tfrac12\int_L K^{-1}|d\omega+2K\,dh|^2\,d\bar A_\ell.
+\end{aligned}
+\end{equation}
+This is the square computation of \cite[Proposition~4.2]{GS}
+with \(n=2\) and \(\Ric=K\ell\), applied to the mean-zero curl.
+Indeed the integrated Bochner identity gives
+\(\int K|dh|^2=\tfrac12\int\omega^2-\int|(\nabla^2h)^0|^2\),
+and integration by parts gives
+\(\int\langle d\omega,dh\rangle=-\int\omega^2\).
+Expanding the squares proves \eqref{eq:andrews}.
+
+For a given \(\eta\), equality forces \((\nabla^2h)^0=0\).
+Conversely this equation and the Ricci commutation formula
+give \(d\Delta h=-2K\,dh\), so both squares vanish.
+Since \(J\) is parallel on an oriented surface, the Killing
+equation for \(J\nabla h\) is the commutation of the Hessian
+with \(J\), equivalent in dimension two to vanishing of its
+trace-free part. Thus equality in \eqref{eq:andrews} holds
+exactly when \(\eta^\sharp\) is Killing. This expresses the
+equality equation from the published Andrews proof as a
+condition on each input one-form.
+
+For a nonorientable surface use its connected oriented
+double cover with the pulled-back metric. The lifted
+\(\eta\) is invariant under the reversing deck transformation,
+whereas its curl is odd. The unique zero-mean potential
+is odd as well, so \(J\nabla h\) is invariant and descends.
+Both squared norms and normalized integrals agree with the
+expressions downstairs. All factor projections above were
+defined downstairs; the use of the cover does not enlarge
+their Killing spaces. Similarly, reversing \(J_i\) reverses
+the corresponding \(b_i\) and tilt coordinate, leaving the
+test planes and their numerators unchanged.
+
+On the second factor there are constants \(c_*>0\) and
+a neighborhood of the fixed \(g_2\) in which
+\begin{equation}\label{eq:gap}
+ D_{a_2}(\eta)\ge c_*\|\eta\|_{H^2}^2
+                \qquad (d_{a_2}^*\eta=0).
+\end{equation}
+Otherwise choose \(a_{2,j}\to g_2\) in \(C^{10,\alpha}\)
+and coclosed \(\eta_j\) of fixed \(H^2\) norm one with
+\(D_{a_{2,j}}(\eta_j)\to0\). After passage to a subsequence
+there is a weak \(H^2\), strong \(H^1\) limit \(\eta\).
+Coclosedness passes to the limit. The curls converge in
+\(L^2\) and their first derivatives converge weakly in
+\(L^2\), using the twisted scalar bundle in the nonorientable
+case. The curvature reciprocals and densities converge
+uniformly, so lower semicontinuity of the weighted gradient
+norm implies \(D_{g_2}(\eta)=0\).
+Identity \eqref{eq:andrews} extends to \(H^2\) coclosed forms
+by the Poisson solution and density (or by applying it
+to the \(H^3\) potential). A weak Killing form is smooth by
+elliptic regularity for \(S^*S\). Hence \(\eta=0\).
+The curls then tend to zero in \(L^2\) and
+\eqref{eq:andrews} in its first-line form, with the uniform
+upper bound on \(K_{2,j}\), implies \(d\omega_j\to0\) in
+\(L^2\). Since \(d^*\eta_j=0\),
+\(\|\Delta_{H,a_{2,j}}\eta_j\|_2=\|d\omega_j\|_2\).
+Apply the \(H^2\) elliptic estimate with an \(L^2\) term
+for the Hodge Laplacian. Its uniformity follows by absorbing
+the \(H^2\to L^2\) coefficient perturbation at \(g_2\),
+which is controlled in \(C^2\). This contradicts the
+normalization and proves \eqref{eq:gap}. The constant can
+depend on the fixed \(g_2\), in particular on the strict
+gap of its deficit.
+
+\subsection{Absorption}
+
+Write
+\[
+ I_a(w)=\int_{Z_a}
+   (Q_a(w)-b_2(w)^2/K_2-b_1(w)^2/K_1)\,d\mu_a .
+\]
+The circle averages in \(Y\) for \(f_w\) and \(X\) for \(k_w\)
+give
+\begin{equation}\label{eq:avg}
+ 4I_a(w)=
+ \int_{Z_a}\left(f_w^2-\frac{|d_2 f_w|^2}{2K_2}
+                 +k_w^2-\frac{|d_1 k_w|^2}{2K_1}\right)d\mu_a .
+\end{equation}
+The first-factor integral in \eqref{eq:avg} is nonpositive by
+\eqref{eq:andrews}. For the second-integral bound fix \(x,X\)
+and set \(\eta_X=m_w(X,\cdot)\). Equation \eqref{eq:gap} gives
+\(-D_{a_2}(\eta_X)\le -c_*\|\eta_X\|_{H^2}^2\).
+The average in \(X,x\) uses
+\[
+ \int_{U_{a_1}M_1}\kappa_i^a(X)\kappa_j^a(X)\,d\mu_{a_1}
+       =\delta_{ij}/2 ,
+\]
+where \(\mu_{a_1}\) denotes the product of normalized area and
+unit-circle probability on the first factor.
+Then \eqref{eq:w} gives \(I_a(w)\le -cW^2\) for some fixed \(c>0\).
+This remains valid for the empty basis, where \(W=0\).
+
+Integrate \eqref{eq:tilt}. The \(F_a r\) term has zero mean.
+The difference \(Q_a(r)-Q_a(w)\) is bounded in \(L^1\) by
+\(C\|v\|_{H^1}(\|w\|_{H^1}+\|v\|_{H^1})\).
+The \(b_2(v)\) cross term vanishes by \eqref{eq:cancel},
+and the \(b_1(v)\) cross term is bounded by \eqref{eq:cross1}.
+The pure \(w\) terms give \(I_a(w)\). The remainder integral
+is at most \(C\delta W^2\) by \eqref{eq:vsmall} and the
+\(L^2\) bound on \(\rho\). Using \eqref{eq:vsmall} once more,
+\[
+  0\le\int_{Z_a}\mathcal N\,d\mu_a
+      \le [-c+C(\sqrt\delta+\delta)]\,W^2 .
+\]
+Choose the radius small enough that the coefficient is negative.
+Then \(W=0\), so \(w=0\) and \eqref{eq:vsmall} gives \(v=0\).
+Consequently \(\phi^*g=a_1\oplus a_2\), which proves
+Theorem~\ref{thm:main} and its corollary. Each inverse and estimate
+uses the fixed background and the explicitly controlled
+neighboring coefficients. The radius is chosen before the
+perturbation and is independent of any metric path.
+
+\section{Fixed second-order jets}\label{sec:jet}
+
+The corresponding fixed-jet statement explains the two inputs
+in the neighborhood proof. It identifies the mixed kernel modes,
+and it shows why one factor without Killing fields suffices
+for a strictly negative mean in those modes.
+
+\begin{proposition}\label{prop:jet}
+At the background \(g_0\) of Theorem~\ref{thm:main}, take \(g_2\)
+without nonzero Killing fields. Let
+\[
+ g(t)=g_0+t h_1+t^2 h_2+O_{C^2}(|t|^3)
+\]
+have fixed smooth coefficients. If \(F_{g_0}h_1\not\equiv0\),
+the minimum sectional curvature is at most \(-c|t|\) for small
+nonzero \(t\), for some \(c>0\) depending on the jet. If
+\(F_{g_0}h_1=0\), put the entire jet in the fixed divergence
+gauge to first order as described below. There \(h_1\) is the sum
+of a product tensor \(p\) and a purely mixed tensor \(w\)
+with \(m_w=\sum_i\kappa_i^{g_1}\otimes\eta_i\),
+\(\eta_i\in\ker d_{g_2}^*\). The minimum sectional curvature is
+\[
+ t^2\min_{Z_{g_0}}\Psi+O(|t|^3),
+\]
+where \(\Psi\) is given by \eqref{eq:psi}. Its mean is independent
+of the second coefficient and is strictly negative whenever
+\(w\ne0\). If \(w=0\) its mean is zero.
+\end{proposition}
+
+\begin{proof}
+The zero-mean computation for \(F_{g_0}\) applies to any
+first coefficient. If it is nonzero, use a mixed plane where
+its sign is negative for \(t>0\) or positive for \(t<0\).
+The first-order term gives the claim.
+
+Now assume \(F_{g_0}h_1=0\). If the jet is given in arbitrary
+coordinates, solve
+\(2S_0^*S_0 V^\flat=\delta_0h_1\) on \(\K_0^\perp\).
+The right side is orthogonal to \(\K_0\) by integration by
+parts. Pull back by the time-\(t\) flow of \(-V\).
+The new first coefficient is \(h_1-\Lie_Vg_0\), and the
+new second coefficient is
+\[
+ h_2-\Lie_Vh_1+\tfrac12\Lie_V^2g_0 .
+\]
+The \(C^2\) remainder keeps its order for this fixed smooth
+flow. The curvature minimum is unchanged under pullback,
+and \(F_{g_0}\) kills Lie derivatives. In the following,
+\(h_1,h_2\) denote the transformed coefficients.
+
+Set \(p=\pi_Ph_1\) and \(r=h_1-p\). The first is a divergence-free
+product tensor, since \(\delta_0h_1=0\). At \(a=g_0\) take
+the exact Killing projections in \eqref{eq:w}. Then
+\(\F_{g_0}w=0\), so \(\F_{g_0}v=0\) for \(v=r-w\).
+Equation \eqref{eq:modulo} gives \(v\in P+\{\Lie_Ug_0\}\).
+Also \(v\) is divergence-free with vanishing passive diagonal
+means, so \(\T_{g_0}v=v\). Its two expressions force \(v=0\).
+Conversely, every purely mixed tensor formed as stated has
+zero mixed linearization and zero divergence, by the Killing
+equation and coclosedness on both factors.
+
+Use \(Q,b_i\) from Section~\ref{sec:tilt} at \(a=g_0\).
+For the product \(p\), both tilt derivatives vanish because
+the curve \(g_0+tp\) consists of product metrics and its two
+projected-area contributions are quadratic in the angles.
+The mixed quadratic term satisfies
+\[
+ Q_{g_0}(p+w)
+   =Q_{g_0}(w)-\langle C_p(X,X), C_w(Y,Y)\rangle .
+\]
+Indeed \(C_p(X,Y)=0\), the two pure product diagonal terms
+are in opposite factors, and \(C_w(X,X)=0\) since the first
+covectors in \(m_w\) are Killing. Only the displayed product
+cross term remains. For fixed \(x,X\), the vector \(C_p(X,X)\)
+lies in the first factor and is independent of \(y,Y\).
+Its pairing with \(C_w(Y,Y)\) has zero \(Y\) average since
+the contribution is the trace of \((\nabla_Y m_w)(C_p(X,X),Y)\)
+and \(m_w(C_p(X,X),\cdot)\) is coclosed.
+
+The background zero set of sectional curvature consists of
+mixed planes. Indeed the positive Gaussian curvatures weight
+the squared projected areas, so both projections have rank
+one at every zero plane. A Grassmann graph over such a plane
+has two tangential directions obtained by varying the
+lines \(X,Y\), and two transverse directions obtained by
+tilting \(X\) toward \(J_2Y\) and \(Y\) toward \(J_1X\).
+These four directions form a basis of the tangent space to
+the Grassmann fiber. Thus the planes with spanning vectors
+\(X+uJ_2Y,Y+sJ_1X\), as \(X,Y,u,s\) vary, give local
+coordinates near the zero set after choosing local unit representatives
+of the two unoriented lines. Replacing \(X,Y\) by
+\(\epsilon_1X,\epsilon_2Y\) requires multiplying both \(u,s\)
+by \(\epsilon_1\epsilon_2\) to represent the same plane.
+These sign choices leave the compact minimum unchanged.
+Compactness allows uniform
+Taylor constants in a fixed small collection of such charts
+for the given jet.
+
+Let \(\rho=|u|+|s|\). Because \(F_{g_0}h_1=0\),
+the constant and linear terms at \(t=u=s=0\) vanish.
+Expanding \eqref{eq:four} to total degree two and using the
+positive Gram determinant gives
+\[
+\begin{aligned}
+ \sec_{g(t)}
+ ={}& K_2u^2+K_1s^2+2t\{u b_2(w)+s b_1(w)\}\\
+     &+t^2\{F_{g_0}h_2+Q_{g_0}(p+w)\}
+           +O\big((|t|+\rho)^3\big).
+\end{aligned}
+\]
+The denominator is \(1+O(|t|+\rho^2)\), so its inverse
+only affects the indicated cubic error.
+Outside a fixed small neighborhood of the mixed locus, the
+background sectional curvature is bounded below by a positive
+constant. Inside it, evaluating on a mixed plane gives an
+upper bound \(Ct^2\) for the global minimum. The lower bound
+from the expansion, after absorption of the \(\rho^3\) term
+using a smaller fixed neighborhood, is
+\(c_1\rho^2-C_1|t|\rho-C_2t^2\).
+Thus a minimizing plane must have \(\rho\le C|t|\). Completing
+the two squares gives the second coefficient
+\begin{equation}\label{eq:psi}
+ \Psi=F_{g_0}h_2+Q_{g_0}(p+w)-b_2(w)^2/K_2-b_1(w)^2/K_1 .
+\end{equation}
+For the lower bound at a minimizing plane use the nonnegative
+completed squares and \(\rho=O(|t|)\). For the upper bound
+choose a minimizer of \(\Psi\) on the compact \(Z_{g_0}\)
+and the angles \(u=-t b_2(w)/K_2\), \(s=-t b_1(w)/K_1\).
+This proves the claimed minimum expansion.
+The product cross term and \(F_{g_0}h_2\) both have zero
+mean, so the mean of \(\Psi\) is \(I_{g_0}(w)\).
+Equations \eqref{eq:avg} and \eqref{eq:gap} give its sign.
+\end{proof}
+
+\section{Scope and evidence}
+
+The exponent 14 allows \(C^{10,1/2}\) input to the inverse-gauge
+argument with room to spare. The curvature estimates need up
+to two derivatives pointwise and seven for the \(H^5\) estimate
+of \(z\). The uniform operator inverses above use at most six
+coefficient-generating derivatives in the displayed Sobolev scales.
+The Hölder input buffer and the high Sobolev interpolation step
+are natural places to seek a lower regularity bound. No
+optimality conclusion is asserted here.
+
+\paragraph{Strictly positive approximation.}
+The deformation in Proposition~\ref{prop:two-killing} has
+zero-curvature mixed planes at the chosen fixed-point pair,
+since \(A(X,X)B(Y,Y)=0\). Whether a product of two nonround
+positively curved surfaces with Killing fields admits arbitrarily
+close metrics with strictly positive sectional curvature is
+left open here.
+
+The arguments in this paper are written proofs. The accompanying
+scripts make finite numerical comparisons. One compares fixed jets
+of the round sphere and spheroids with the curl and tilt formulas.
+The other uses two nonround spheroids to compare the moving
+projection cancellation \eqref{eq:cancel}, the averaged formula
+\eqref{eq:avg}, and the cubic remainder behavior predicted by
+\eqref{eq:tilt}. These symmetric examples test identities and
+do not check the no-Killing hypothesis of
+Theorem~\ref{thm:main}. The code and output files are supplied
+with a checksum manifest. There is no formal verification,
+and no human expert has reviewed the proof line by line.
+
+\paragraph{Use of AI tools.}
+Xiang Qiu directed the research and takes responsibility for the
+claims and citations. OpenAI Codex developed the fixed-jet
+argument, the neighborhood proof, the generalization and the
+manuscript, with separate AI sessions checking the derivations
+and implementing the finite comparisons. Anthropic Claude,
+through Claude Code, rederived the weighted deficit identity,
+the projection algebra, the exact cancellation of the cross
+term, and the interpolation exponents. It also independently
+computed the averaged formula in the round-sphere case.
+The independent AI checks are distinct from human peer review.
+
+\begin{thebibliography}{13}
+\raggedright
+
+\bibitem{B75}
+J.-P. Bourguignon,
+\emph{Some constructions related to H. Hopf's conjecture on product manifolds},
+in \emph{Differential Geometry}, Proc. Sympos. Pure Math. \textbf{27},
+Part 1, Amer. Math. Soc., 1975, pp.~33--37.
+\href{https://doi.org/10.1090/pspum/027.1/9936}{doi:10.1090/pspum/027.1/9936}.
+
+\bibitem{BDS72}
+J.-P. Bourguignon, A. Deschamps and P. Sentenac,
+\emph{Conjecture de H. Hopf sur les produits de vari\'et\'es},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{5} (1972), 277--302.
+\href{https://doi.org/10.24033/asens.1229}{doi:10.24033/asens.1229}.
+
+\bibitem{BDS73}
+J.-P. Bourguignon, A. Deschamps and P. Sentenac,
+\emph{Quelques variations particuli\`eres d'un produit de m\'etriques},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{6} (1973), 1--16.
+\href{https://doi.org/10.24033/asens.1240}{doi:10.24033/asens.1240}.
+
+\bibitem{Biq}
+O. Biquard, \emph{Polycopi\'e on Differential Geometry and Global Analysis},
+lecture notes, Universit\'e Paris 6, 2008, \S2.9.
+\href{https://webusers.imj-prg.fr/~olivier.biquard/dgga2007.pdf}{Author's text}.
+
+\bibitem{BQ}
+D. Burago and H. Qiu,
+\emph{Rigidity and positive curvature near product metrics on
+\(S^2\times S^2\)}, 2026.
+\href{https://arxiv.org/abs/2612.00394v1}{arXiv:2612.00394v1}.
+
+\bibitem{Cheeger}
+J. Cheeger, \emph{Some examples of manifolds of nonnegative curvature},
+J. Differential Geom. \textbf{8} (1973), 623--628.
+\href{https://doi.org/10.4310/jdg/1214431964}{doi:10.4310/jdg/1214431964}.
+
+\bibitem{Ebin}
+D. G. Ebin, The manifold of Riemannian metrics,
+in \emph{Global Analysis}, Proc. Sympos. Pure Math. \textbf{15},
+Amer. Math. Soc., 1970, 11--40, Theorem 7.4.
+\href{https://doi.org/10.1090/pspum/015/0267604}{doi:10.1090/pspum/015/0267604}.
+
+\bibitem{GS}
+M. J. Gursky and J. Streets,
+\emph{A formal Riemannian structure on conformal classes and
+the inverse Gauss curvature flow},
+Geom. Flows \textbf{4} (2019), 30--50.
+\href{https://doi.org/10.1515/geofl-2019-0003}{doi:10.1515/geofl-2019-0003}.
+
+\bibitem{Has}
+R. Haslhofer, Perelman's lambda-functional and the stability of
+Ricci-flat metrics, \emph{Calc. Var. Partial Differential Equations}
+\textbf{45} (2012), 481--504, \S3, Theorem 3.1 and Remark 3.2.
+\href{https://arxiv.org/abs/1003.4633v3}{arXiv:1003.4633v3}.
+
+\bibitem{MS}
+S. B. Myers and N. E. Steenrod,
+\emph{The group of isometries of a Riemannian manifold},
+Ann. of Math. (2) \textbf{40} (1939), 400--416.
+\href{https://doi.org/10.2307/1968928}{doi:10.2307/1968928}.
+
+\bibitem{Qiu}
+X. Qiu, \emph{Quantitative local rigidity of product metrics without
+Killing fields}, 2026, v1.0.
+\href{https://projectdiderot.com/papers/db9be6f6-ebba-401e-a779-98fbca6f55ef}
+     {Diderot preprint}.
+
+\bibitem{Strake}
+M. Strake, \emph{Curvature increasing metric variations},
+Math. Ann. \textbf{276} (1987), 633--641,
+\href{https://doi.org/10.1007/BF01456991}{doi:10.1007/BF01456991}.
+
+\bibitem{Taylor}
+M. E. Taylor, \emph{Short Course on Pseudodifferential Operators},
+MSRI lecture notes, Lecture I, \S\S3--4 and 8.
+\href{https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2022/05/psidolect.pdf}{Author's text}.
+
+\end{thebibliography}
+\end{document}
